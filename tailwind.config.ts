@@ -11,6 +11,13 @@ const config: Config = {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        kosmo: {
+          navy: "#16202A",
+          "navy-light": "#223040",
+          green: "#10B981",
+          "green-dark": "#059669",
+          mist: "#F4F7F6",
+        },
       },
     },
   },
