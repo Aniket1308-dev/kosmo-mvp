@@ -23,7 +23,7 @@ export default function StatCard({ icon, label, value, status, tone = 'ok' }: St
         </div>
         <div className="min-w-0">
           <p className="text-sm text-gray-500">{label}</p>
-          <p className="text-2xl font-semibold text-navy">{value}</p>
+          <p className="text-2xl font-semibold text-kosmo-navy">{value}</p>
         </div>
       </div>
       <p className={`mt-3 text-xs ${danger ? 'text-red-600' : 'text-gray-500'}`}>{status}</p>
