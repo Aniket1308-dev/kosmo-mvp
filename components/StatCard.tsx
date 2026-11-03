@@ -16,7 +16,7 @@ export default function StatCard({ icon, label, value, status, tone = 'ok' }: St
       <div className="flex items-center gap-4">
         <div
           className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-lg ${
-            danger ? 'bg-red-50 text-red-600' : 'bg-green/10 text-green-dark'
+            danger ? 'bg-red-50 text-red-600' : 'bg-kosmo-green/10 text-kosmo-green-dark'
           }`}
         >
           {icon}
