@@ -122,3 +122,47 @@ export async function getFeesSummary(): Promise<FeesSummary> {
     overdueCount: rows.filter((r) => r.due_date !== null && r.due_date < today).length,
   }
 }
+
+// ---------- Latest results ----------
+
+export type LatestResult = {
+  subjectId: string
+  examName: string
+  percent: number // rounded to 1 decimal, for display only
+}
+
+type ResultRow = {
+  subject_id: string
+  exam_name: string
+  marks_obtained: number | string
+  max_marks: number | string
+  created_at: string
+}
+
+export async function getLatestResults(): Promise<LatestResult[]> {
+  const supabase = await createClient()
+
+  // RLS limits this to the logged-in student's own rows
+  const { data, error } = await supabase
+    .from('results')
+    .select('subject_id, exam_name, marks_obtained, max_marks, created_at')
+    .order('created_at', { ascending: false })
+
+  if (error) throw new Error(error.message)
+
+  // Newest first, so the first row we see per subject is its latest result
+  const latest = new Map<string, LatestResult>()
+
+  for (const row of (data ?? []) as unknown as ResultRow[]) {
+    if (latest.has(row.subject_id)) continue
+    const max = Number(row.max_marks)
+    const raw = max === 0 ? 0 : (Number(row.marks_obtained) * 100) / max
+    latest.set(row.subject_id, {
+      subjectId: row.subject_id,
+      examName: row.exam_name,
+      percent: Math.round(raw * 10) / 10,
+    })
+  }
+
+  return Array.from(latest.values())
+}

@@ -1,10 +1,12 @@
 import { CalendarCheck, AlertTriangle, ClipboardList, IndianRupee } from 'lucide-react'
 import StatCard from '@/components/StatCard'
+import SubjectsTable from '@/components/SubjectsTable'
 import {
   ATTENDANCE_THRESHOLD,
   getSubjectAttendance,
   getPendingAssignments,
   getFeesSummary,
+  getLatestResults,
 } from '@/lib/queries/student'
 
 function formatDate(iso: string) {
@@ -15,10 +17,11 @@ function formatDate(iso: string) {
 }
 
 export default async function StudentPage() {
-  const [attendance, pending, fees] = await Promise.all([
+  const [attendance, pending, fees, results] = await Promise.all([
     getSubjectAttendance(),
     getPendingAssignments(),
     getFeesSummary(),
+    getLatestResults(),
   ])
 
   const totalPresent = attendance.reduce((sum, a) => sum + a.present, 0)
@@ -34,7 +37,7 @@ export default async function StudentPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-semibold text-navy">Overview</h1>
+    <h1 className="text-xl font-semibold text-kosmo-navy">Overview</h1>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
@@ -75,6 +78,8 @@ export default async function StudentPage() {
           tone={fees.overdueCount > 0 ? 'danger' : 'ok'}
         />
       </div>
+
+      <SubjectsTable attendance={attendance} results={results} />    
     </div>
   )
 }
