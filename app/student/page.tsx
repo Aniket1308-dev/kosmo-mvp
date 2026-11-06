@@ -1,6 +1,7 @@
 import { CalendarCheck, AlertTriangle, ClipboardList, IndianRupee } from 'lucide-react'
 import StatCard from '@/components/StatCard'
 import SubjectsTable from '@/components/SubjectsTable'
+import PendingAssignments from '@/components/PendingAssignments'
 import {
   ATTENDANCE_THRESHOLD,
   getSubjectAttendance,
@@ -79,7 +80,8 @@ export default async function StudentPage() {
         />
       </div>
 
-      <SubjectsTable attendance={attendance} results={results} />    
+      <SubjectsTable attendance={attendance} results={results} />  
+      <PendingAssignments items={pending} />  
     </div>
   )
 }
