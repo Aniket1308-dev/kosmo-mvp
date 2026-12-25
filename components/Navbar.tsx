@@ -27,7 +27,15 @@ export default function Navbar({ links, userName, roleLabel }: NavbarProps) {
   }
 
   function isActive(href: string) {
-    return pathname === href || pathname.startsWith(href + '/')
+    if (pathname === href) return true
+    if (!pathname.startsWith(href + '/')) return false
+    // Don't highlight a parent route when a more specific nav link matches
+    return !links.some(
+      (other) =>
+        other.href !== href &&
+        other.href.startsWith(href + '/') &&
+        (pathname === other.href || pathname.startsWith(other.href + '/'))
+    )
   }
 
   return (
@@ -70,7 +78,7 @@ export default function Navbar({ links, userName, roleLabel }: NavbarProps) {
           </div>
           <button
             onClick={handleSignOut}
-            className="rounded-lg bg-kosmo-green px-3 py-1.5 text-sm font-semibold text-kosmo-navy hover:bg-kosmo-green-dark"
+            className="rounded-lg bg-kosmo-green px-3 py-1.5 text-sm font-semibold text-kosmo-navy transition-colors hover:bg-kosmo-green-dark hover:text-white"
           >
             Sign out
           </button>
@@ -110,7 +118,7 @@ export default function Navbar({ links, userName, roleLabel }: NavbarProps) {
             <p className="mb-3 text-xs text-gray-500">{roleLabel}</p>
             <button
               onClick={handleSignOut}
-              className="w-full rounded-lg bg-kosmo-green px-3 py-2 text-sm font-semibold text-kosmo-navy hover:bg-kosmo-green-dark"
+              className="w-full rounded-lg bg-kosmo-green px-3 py-2 text-sm font-semibold text-kosmo-navy transition-colors hover:bg-kosmo-green-dark hover:text-white"
             >
               Sign out
             </button>
