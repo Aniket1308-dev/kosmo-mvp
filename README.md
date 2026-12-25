@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# KOSMO MVP
+
+**Knowledge Orchestration & Student Management Outline** — *Quiet Intelligence for K-10 schools* (by Shore Global).
+
+A Next.js 14 + Supabase MVP implementing three role-based portals on top of the seeded KOSMO schema:
+
+- **Student Portal (`/student`)**
+  - `/student` — Overview (overall attendance, subjects below 75%, pending assignments, fees due)
+  - `/student/outline` — **KOSMO ID / Success Outline** (permanent record, guardian sync, exam growth trends, internships/activities, fee ledger)
+- **Teacher Resource Hub (`/teacher`)**
+  - `/teacher` — Overview (assigned subjects, workload vs. capacity, pending reviews, `< 75%` attendance watchlist)
+  - `/teacher/attendance` — Daily roll call with save/update per subject & date
+  - `/teacher/assignments` — Create assignments, inspect student submissions, and save grades
+- **Principal / HOD Command Centre (`/hod`)**
+  - `/hod` — 30-second morning briefing (total strength, attendance trend, fees collected vs. outstanding, critical alerts, academic heatmap, records compliance bar)
+  - `/hod/students` — Full student directory with KOSMO ID, attendance, average score, fees status, and guardian contact
+  - `/hod/teachers` — Faculty directory with assigned classes, workload vs. capacity, and pending review counts
 
 ## Getting Started
 
-First, run the development server:
+1. Configure `.env.local` with your Supabase project credentials:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `SUPABASE_SERVICE_ROLE_KEY` (only needed for seed/admin scripts)
+2. Verify connection and seed demo data:
+   ```bash
+   node --env-file=.env.local scripts/check-admin.mjs
+   node --env-file=.env.local scripts/seed.mjs
+   ```
+3. Run the development server:
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:3000](http://localhost:3000) (redirects to `/login`).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Demo Accounts
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+After running `scripts/seed.mjs`, sign in with password `Kosmo@2026`:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Role | Email | Landing Route |
+| :--- | :--- | :--- |
+| Student | `student@kosmo.demo` | `/student` |
+| Teacher | `teacher@kosmo.demo` | `/teacher` |
+| Principal / HOD | `hod@kosmo.demo` | `/hod` |
