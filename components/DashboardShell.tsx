@@ -1,6 +1,6 @@
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
-   import Navbar, { type NavLink } from '@/components/Navbar'
+import Navbar, { type NavLink } from '@/components/Navbar'
 
 type Props = {
   links: NavLink[]
@@ -22,14 +22,14 @@ export default async function DashboardShell({ links, roleLabel, children }: Pro
     .eq('id', user.id)
     .single()
 
-   return (
-     <div className="min-h-screen bg-kosmo-mist text-kosmo-navy">
-       <Navbar
-         links={links}
-         userName={profile?.full_name ?? 'User'}
-         roleLabel={roleLabel}
-       />
-    <main className="p-6">{children}</main>
-     </div>
-   )
+  return (
+    <div className="min-h-screen bg-kosmo-mist text-kosmo-navy">
+      <Navbar
+        links={links}
+        userName={profile?.full_name ?? 'User'}
+        roleLabel={roleLabel}
+      />
+      <main className="mx-auto max-w-7xl p-6">{children}</main>
+    </div>
+  )
 }
